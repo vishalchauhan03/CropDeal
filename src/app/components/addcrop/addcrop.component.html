@@ -1,0 +1,90 @@
+<div class="crop-form-container">
+    <div class="form-wrapper">
+      <div class="form-card">
+        <h2 class="form-title">Add New Crop</h2>
+        
+        <form [formGroup]="cropForm" (ngSubmit)="onCropSubmit()" class="crop-form">
+          <div class="form-group">
+            <label for="cropName" class="form-label">Crop Name</label>
+            <input 
+              type="text" 
+              id="cropName" 
+              formControlName="Name" 
+              class="form-input"
+              placeholder="Enter crop name"
+              required
+            />
+          </div>
+  
+          <div class="form-group">
+            <label for="quantity" class="form-label">Quantity (kg)</label>
+            <input 
+                type="number" 
+                id="quantity" 
+                formControlName="quantity" 
+                class="form-input"
+                placeholder="Enter quantity"
+                min="1"
+                required
+            />
+            <div *ngIf="cropForm.get('quantity')?.invalid && cropForm.get('quantity')?.touched">
+                <small class="text-danger" *ngIf="cropForm.get('quantity')?.errors?.['required']">Quantity is required.</small>
+                <small class="text-danger" *ngIf="cropForm.get('quantity')?.errors?.['min']">Quantity must be at least 1.</small>
+                <small class="text-danger" *ngIf="cropForm.get('quantity')?.value < 1">Quantity must be greater than 0.</small> <!-- Custom error for negative values -->
+            </div>
+        </div>
+        
+        
+        <div class="form-group">
+          <label for="price" class="form-label">Price (₹)</label>
+          <input 
+              type="number" 
+              id="price" 
+              formControlName="price" 
+              class="form-input"
+              placeholder="Enter price"
+              min="0.01" 
+              required
+          />
+          <div *ngIf="cropForm.get('price')?.invalid && cropForm.get('price')?.touched">
+              <small class="text-danger" *ngIf="cropForm.get('price')?.errors?.['required']">Price is required.</small>
+              <small class="text-danger" *ngIf="cropForm.get('price')?.errors?.['min']">Price must be at least ₹0.01.</small>
+              <small class="text-danger" *ngIf="cropForm.get('price')?.value < 0.01">Price must be greater than ₹0.00.</small> <!-- Custom error for prices less than ₹0.01 -->
+          </div>
+      </div>
+      
+      
+        
+  
+          <!-- <div class="form-group">
+            <label for="location" class="form-label">Location</label>
+            <input 
+              type="text" 
+              id="location" 
+              formControlName="location" 
+              class="form-input"
+              placeholder="Enter location"
+              required
+            />
+          </div> -->
+  
+          <div class="form-actions">
+            <button 
+              type="submit" 
+              class="submit-button" 
+              [disabled]="cropForm.invalid"
+            >
+              Add Crop
+            </button>
+            <button 
+              type="button" 
+              class="cancel-button"
+              (click)="closeCropForm()"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,182 @@
+<div class="container my-5" id="home-container">
+  <nav class="navbar navbar-expand-lg navbar-light shadow-sm fixed-top col-12" style="background-color: #fefefd;">
+    <div class="container">
+      <a class="navbar-brand" [routerLink]="['/dealer-dashboard']">
+        <img src="https://th.bing.com/th/id/OIP.yTdcvvSm3d1_JKl5OY5eOwHaHa?w=152&h=180&c=7&r=0&o=5&dpr=1.5&pid=1.7"
+          alt="Home" class="d-inline-block align-top" style="width: 30px; height: 30px;">
+        <span class="ml-2"
+          style="padding: 4px;padding-inline:15px;padding: top 100px; color: rgb(45, 173, 47);font-weight: bold;">CropDeal</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" [routerLink]="['/dealer-dashboard/cart']" style="color: rgb(16, 16, 16);">
+              <!-- <i class="bi bi-cart" style="font-size: 1.5rem;"></i> -->
+            </a>
+          </li>
+        </ul>
+
+        <ul class="nav-item  my-2 dropdown-container" style="cursor: pointer; position: relative;">
+          <small style="font-weight: bold;">Welcome</small>
+          <img src="/user.png" style="height: 45px;" (click)="toggleDropdown()" />
+          <ul class="dropdown-menu" [ngClass]="{ 'show': isDropdownVisible }"
+            style="position: absolute; top: 100%; right: 0; background: white; list-style: none; padding: 10px; border: 1px solid #ddd; z-index: 1000;">
+            <li><a class="dropdown-item" [routerLink]="['/dealer-dashboard/profile1']">Profile</a></li>
+            <li><a class="dropdown-item" (click)="logout()">Logout</a></li>
+          </ul>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</div>
+
+
+<div class="container1 mt-5">
+  <div class="row" style="margin-top: 10px;">
+    <div class="col-12">
+      <h4 class="text-center mb-4" style="font-size: 2rem; font-weight: bold; color: #343a40;">Order List</h4>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12" *ngFor="let item of cropData; let i = index">
+      <div class="card mb-4 shadow-lg rounded position-relative">
+        <!-- <button class="btn btn-danger rounded-circle remove-btn position-absolute top-0 end-0 ms-3"
+          (click)="removeFromCart(i)">
+          <i class="fas fa-trash-alt"></i>
+        </button> -->
+
+        <div class="card-body d-flex flex-column flex-md-row align-items-center justify-content-between">
+          <div class="me-3 w-50">
+            <h5 class="card-title mb-0 text-dark">{{ item.name }}</h5>
+            <p class="card-text mb-0 text-muted">Price: <span>{{ item.price | currency:'INR':'symbol':'1.0-0' }}</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="card-footer text-end">
+          <!-- <div class="ms-auto d-flex">
+            <div class="d-flex align-items-center mb-2">
+              <button class="btn btn-outline-secondary rounded-circle p-2" (click)="updateQuantity(i, -1)">
+                <i class="bi bi-dash-lg"></i>
+              </button>
+              <span class="mx-2 h5">{{ item.quantity }}</span>
+              <button class="btn btn-outline-secondary rounded-circle p-2" (click)="updateQuantity(i, 1)">
+                <i class="bi bi-plus-lg"></i>
+              </button>
+            </div>
+          </div> -->
+          <h5 class="m-0">{{ item.quantity * item.price | currency:'INR':'symbol':'1.0-0' }}</h5>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center mt-4">
+    <button class="btn btn-primary px-4 py-2" (click)="openPaymentModal()">Proceed to Pay</button>
+    <h4 class="mb-0 text-end" style="font-size: 1.25rem; color: #343a40;">
+      Overall Total: {{ getOverallTotal() | currency:'INR':'symbol':'1.0-0' }}
+    </h4>
+  </div>
+
+  <div *ngIf="isModalOpen" class="custom-modal">
+    <div class="modal-overlay" (click)="closePaymentModal()"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Enter Payment Details</h5>
+        <button type="button" class="close-btn" (click)="closePaymentModal()">X</button>
+      </div>
+      <div class="modal-body">
+        <form (ngSubmit)="submitPayment()" #paymentForm="ngForm">
+          <div class="mb-3">
+            <label for="amount" class="form-label">Amount to Pay</label>
+            <input type="text" class="form-control" id="amount" [(ngModel)]="paymentAmount" name="amount" readonly>
+          </div>
+
+          <div class="mb-3">
+            <label for="cardNumber" class="form-label">Card Number</label>
+            <input type="text" class="form-control" id="cardNumber" placeholder="Enter Card Number"
+              [(ngModel)]="cardNumber" name="cardNumber" required minlength="16" maxlength="16">
+            <div
+              *ngIf="(paymentForm.submitted || paymentForm.controls['cardNumber']?.touched) && paymentForm.controls['cardNumber']?.invalid"
+              class="text-danger">
+              <small *ngIf="paymentForm.controls['cardNumber']?.errors?.['required']">Card Number is required.</small>
+              <small
+                *ngIf="paymentForm.controls['cardNumber']?.errors?.['minlength'] || paymentForm.controls['cardNumber']?.errors?.['maxlength']">
+                Card Number must be 16 digits long.
+              </small>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="expiryDate" class="form-label">Expiry Date</label>
+            <input type="text" class="form-control" id="expiryDate" placeholder="MM/YY" [(ngModel)]="expiryDate"
+              name="expiryDate" required pattern="^(0[1-9]|1[0-2])\/?([0-9]{2})$" (blur)="validateExpiryDate()">
+            <small *ngIf="expiryDateExpired" style="color: red;">Card is expired.</small>
+            <div
+              *ngIf="(paymentForm.submitted || paymentForm.controls['expiryDate']?.touched) && paymentForm.controls['expiryDate']?.invalid"
+              class="text-danger">
+              <small *ngIf="paymentForm.controls['expiryDate']?.errors?.['required']">Expiry Date is required.</small>
+              <small *ngIf="paymentForm.controls['expiryDate']?.errors?.['pattern']">Invalid Expiry Date. Format should
+                be MM/YY.</small>
+            </div>
+          </div>
+
+
+          <div class="mb-3">
+            <label for="cvv" class="form-label">CVV</label>
+            <input type="text" class="form-control" id="cvv" placeholder="Enter CVV" [(ngModel)]="cvv" name="cvv"
+              required minlength="3">
+            <div
+              *ngIf="(paymentForm.submitted || paymentForm.controls['cvv']?.touched) && paymentForm.controls['cvv']?.invalid"
+              class="text-danger">
+              <small *ngIf="paymentForm.controls['cvv']?.errors?.['required']">CVV is required.</small>
+              <small
+                *ngIf="paymentForm.controls['cvv']?.errors?.['minlength'] || paymentForm.controls['cvv']?.errors?.['maxlength']">
+                CVV must be 3 digits long.
+              </small>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-success w-100"
+            [disabled]="paymentForm.invalid || cvv.length > 3 || cardNumber.length>16">Pay Now</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+<div class="text-center mt-5 py-3 px-2" style="background-color: rgba(218, 227, 227, 0.76);height: auto;">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4">
+        <h5>Contact Us</h5>
+        <p>Email: <a href="mailto:support@cropdeal.com">support&#64;cropdeal.com</a></p>
+        <p>Phone: +918237323723</p>
+      </div>
+      <div class="col-md-4">
+        <h5>Follow Us</h5>
+        <a href="#" class="btn btn-link">Facebook</a>
+        <a href="#" class="btn btn-link">Twitter</a>
+        <a href="#" class="btn btn-link">Instagram</a>
+      </div>
+      <div class="col-md-4">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a [routerLink]="['/about']">About Us</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="text-center mt-2">
+      <p class="text-muted">&copy; 2024 CropDeal. All Rights Reserved.</p>
+    </div>
+  </div>

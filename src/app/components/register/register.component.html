@@ -1,0 +1,116 @@
+
+<div class="container my-5" id="home-container">
+    <nav class="navbar navbar-expand-lg navbar-light shadow-sm fixed-top col-12" style="background-color: #fafafa;">
+        <div class="container">
+          <a class="navbar-brand" [routerLink]="['/']">
+            <img src="https://th.bing.com/th/id/OIP.yTdcvvSm3d1_JKl5OY5eOwHaHa?w=152&h=180&c=7&r=0&o=5&dpr=1.5&pid=1.7" alt="Home" class="d-inline-block align-top" style="width: 30px; height: 30px;">
+            <span class="ml-2" style="padding: 4px;padding-inline:15px;padding: top 100px; color: rgb(45, 173, 47);font-weight: bold;">CropDeal</span>
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link" style="color: rgb(16, 16, 16);" [routerLink]="['/about']">About Us</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" style="color: rgb(21, 19, 19);" [routerLink]="['/crops']">All Crops</a>
+              </li> 
+            </ul>
+            <ul class="navbar-nav ms-auto"> 
+              <li class="nav-item">
+                <a class="nav-link btn btn-outline-dark" style="background-color: rgb(45, 173, 47);" [routerLink]="['/admin-dashboard']">Login</a>
+              </li> 
+            </ul>
+            <ul class="navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link btn btn-outline-dark" [routerLink]="['/profile']">Register</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+    </nav>
+  </div>
+<div class="ccc">
+  
+  <div class="container1">
+    <h2>Register</h2>
+  
+    <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+  
+      <div class="form-group">
+        <label for="username">Name</label>
+        <input id="username" formControlName="username" type="text" class="form-control" />
+        <div *ngIf="f['username']?.invalid && f['username']?.touched" class="text-danger">
+          <small *ngIf="f['username']?.errors?.['required']">Name is required.</small>
+          <small *ngIf="f['username']?.errors?.['maxlength']">Name must be less than 40 characters.</small>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" formControlName="email" type="email" class="form-control" />
+        <div *ngIf="f['email']?.invalid && f['email']?.touched" class="text-danger">
+          <small *ngIf="f['email']?.errors?.['required']">Email is required.</small>
+          <small *ngIf="f['email']?.errors?.['email']">Valid email is required.</small>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" formControlName="password" type="password" class="form-control" />
+        <div *ngIf="f['password']?.invalid && f['password']?.touched" class="text-danger">
+          <small *ngIf="f['password']?.errors?.['required']">Password is required.</small>
+          <small *ngIf="f['password']?.errors?.['minlength']">Password must be at least 8 characters long.</small>
+          <small *ngIf="f['password']?.errors?.['pattern']">
+            Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character.
+          </small>
+        </div>
+      </div>
+    
+      <div class="form-group">
+        <label for="role">Role</label>
+        <input id="role" formControlName="role" type="text" class="form-control"/>
+        <div *ngIf="f['role']?.invalid && f['role']?.touched" class="text-danger">
+          <small *ngIf="f['role']?.errors?.['required']">Role is required.</small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="location">Location</label>
+        <input id="location" formControlName="location" type="text" class="form-control"/>
+        <div *ngIf="f['location']?.invalid && f['location']?.touched" class="text-danger">
+          <small *ngIf="f['location']?.errors?.['required']">Location is required.</small>
+        </div>
+      </div>
+
+
+      <div class="form-group">
+        <label for="accountNumber">Account Number</label>
+        <input id="accountNumber" formControlName="accountNumber" type="text" class="form-control" />
+        <div *ngIf="f['accountNumber']?.invalid && f['accountNumber']?.touched" class="text-danger">
+          <small *ngIf="f['accountNumber']?.errors?.['required']">Account number is required.</small>
+          <small *ngIf="f['accountNumber']?.errors?.['pattern']">Account number must be 10 digits.</small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="bankIfsccode">IFSC Code</label>
+        <input id="bankIfsccode" formControlName="bankIfsccode" type="text" class="form-control" />
+        <div *ngIf="f['bankIfsccode']?.invalid && f['bankIfsccode']?.touched" class="text-danger">
+          <small *ngIf="f['bankIfsccode']?.errors?.['required']">IFSC Code is required.</small>
+          <small *ngIf="f['bankIfsccode']?.errors?.['maxlength']">IFSC Code must be less than 10 characters.</small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <button type="submit" class="btn btn-primary" [disabled]="registerForm.invalid || isLoading">Register</button>
+        <div *ngIf="isLoading" class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+      </div>
+    </form>
+    
+  </div>
+
+</div>
+  

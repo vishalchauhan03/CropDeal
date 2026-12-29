@@ -1,0 +1,100 @@
+<div class="container my-5" id="home-container">
+    <nav class="navbar navbar-expand-lg navbar-light shadow-sm fixed-top col-12" style="background-color: #fefefd;">
+        <div class="container">
+          <a class="navbar-brand" [routerLink]="['/farmer-dashboard']">
+            <img src="https://th.bing.com/th/id/OIP.yTdcvvSm3d1_JKl5OY5eOwHaHa?w=152&h=180&c=7&r=0&o=5&dpr=1.5&pid=1.7" alt="Home" class="d-inline-block align-top" style="width: 30px; height: 30px;">
+            <span class="ml-2" style="padding: 4px;padding-inline:15px;padding: top 100px; color: rgb(45, 173, 47);font-weight: bold;">CropDeal</span>
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            </ul>
+              <ul class="nav-item mx-2 dropdown-container" style="cursor: pointer; position: relative;">
+                <small style="font-weight: bold;">Welcome</small>
+                <img src="/user.png" style="height: 45px;" (click)="toggleDropdown()" />
+                <ul class="dropdown-menu" [ngClass]="{ 'show': isDropdownVisible }" style="position: absolute; top: 100%; right: 0; background: white; list-style: none; padding: 10px; border: 1px solid #ddd; z-index: 1000;">
+                    <li><a class="dropdown-item" [routerLink]="['/farmer-dashboard/profile1']">Profile</a></li>
+                    <li><a class="dropdown-item" (click)="logout()">Logout</a></li>
+                </ul>
+              </ul>
+            
+          </div>
+        </div>
+    </nav>
+  </div>
+
+
+<div class="background-image" style="padding-top: 200px;">
+  <div class="text-center mb-5">
+    <h2 class="display-3" style="color: rgb(247, 249, 248); font-weight: bolder; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+      Welcome to CropDeal!
+    </h2>
+    <p style="font-size: 25px; color: rgba(253, 255, 255, 0.993); font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">
+      Connecting farmers directly to dealers for fair trade and fair prices.
+    </p>
+  </div>
+</div>
+
+<div class="container mt-5">
+  <h3 class="text-center mb-4" style="font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; color: #28a745;">Tips for Farmers</h3>
+  <div class="row">
+      <div class="col-md-4">
+          <div class="card shadow-sm border-light rounded">
+              <img src="https://th.bing.com/th/id/OIP.kYhhAzArvjh90woD-Awh5AHaGN?w=210&h=180&c=7&r=0&o=5&dpr=1.5&pid=1.7" class="card-img-top" alt="Farming Tip 1" style="height: 230px;">
+              <div class="card-body text-center">
+                  <h5 class="card-title">Crop Rotation</h5>
+                  <p class="card-text">Improve soil health and increase yields by rotating your crops annually.</p>
+              </div>
+          </div>
+      </div>
+      <div class="col-md-4">
+          <div class="card shadow-sm border-light rounded">
+              <img src="https://th.bing.com/th/id/OIP.eWoMIrKOETxNMrguXvL2wQHaDt?w=272&h=180&c=7&r=0&o=5&dpr=1.5&pid=1.7" class="card-img-top" alt="Farming Tip 2" style="height: 230px;">
+              <div class="card-body text-center">
+                  <h5 class="card-title">Irrigation Methods</h5>
+                  <p class="card-text">Explore efficient irrigation techniques to conserve water and improve crop production.</p>
+              </div>
+          </div>
+      </div>
+      <div class="col-md-4">
+          <div class="card shadow-sm border-light rounded">
+              <img src="https://th.bing.com/th/id/OIP.eTX0Knb19_oXqPnwvghSJwHaEK?w=328&h=185&c=7&r=0&o=5&dpr=1.5&pid=1.7" class="card-img-top" alt="Farming Tip 3" style="height: 230px;">
+              <div class="card-body text-center">
+                  <h5 class="card-title">Sustainable Practices</h5>
+                  <p class="card-text">Adopt sustainable farming practices to increase long-term productivity.</p>
+              </div>
+          </div>
+      </div>
+  </div>
+</div>
+
+<div class="footer text-center mt-3 py-3 px-2">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4">
+        <h5>Contact Us</h5>
+        <p>Email: <a href="mailto:support@cropdeal.com">support&#64;cropdeal.com</a></p>
+        <p>Phone: +919759020307</p>
+      </div>
+      <div class="col-md-4">
+        <h5>Follow Us</h5>
+        <a href="#" class="btn btn-link">Facebook</a>
+        <a href="#" class="btn btn-link">Twitter</a>
+        <a href="#" class="btn btn-link">Instagram</a>
+      </div>
+      <div class="col-md-4">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a routerLink="/about">About Us</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="text-center mt-2">
+      <p class="text-muted">&copy; 2025 CropDeal. All Rights Reserved.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,381 @@
+<div class="container my-5" id="home-container">
+  <nav class="navbar navbar-expand-lg navbar-light shadow-sm fixed-top col-12" style="background-color: #fefefd;">
+    <div class="container">
+      <a class="navbar-brand" [routerLink]="redirectLink">
+        <img src="https://th.bing.com/th/id/OIP.yTdcvvSm3d1_JKl5OY5eOwHaHa?w=152&h=180&c=7&r=0&o=5&dpr=1.5&pid=1.7"
+          alt="Home" class="d-inline-block align-top" style="width: 30px; height: 30px;">
+        <span class="ml-2"
+          style="padding: 4px;padding-inline:15px;padding: top 100px; color: rgb(45, 173, 47);font-weight: bold;">CropDeal</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        </ul>
+        <ul class="navbar-nav mb-2 mb-lg-0">
+          <li class="nav-item" *ngIf="currentUrl.includes('dealer-dashboard')">
+            <a class="nav-link" [routerLink]="['/dealer-dashboard/cart']" style="color: rgb(16, 16, 16);">
+              <i class="bi bi-cart" style="font-size: 1.5rem;"></i>
+            </a>
+          </li>
+        </ul>
+        <ul class="nav-item  my-2 dropdown-container" style="cursor: pointer; position: relative;">
+          <small style="font-weight: bold;">Welcome, {{ userName || 'Farmer Name' }}</small>
+          <img src="/user.png" style="height: 45px;" (click)="toggleDropdown()" />
+          <ul class="dropdown-menu" [ngClass]="{ 'show': isDropdownVisible }"
+            style="position: absolute; top: 100%; right: 0; background: white; list-style: none; padding: 10px; border: 1px solid #ddd; z-index: 1000;">
+            <li><a class="dropdown-item">Profile</a></li>
+            <li><a class="dropdown-item" (click)="logout()">Logout</a></li>
+          </ul>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</div>
+<div
+  style="background: radial-gradient(circle at center,rgba(64, 119, 36, 0.95) 0%, rgba(125, 153, 68, 0.85) 50%, rgba(108, 189, 53, 0.8) 100%); height: 170px; border-radius: 0 0 50px 50px;">
+  <div class="text-center pt-5 text-white">
+    <h1 class="fw-bold" style="font-family: 'Roboto Slab', serif; padding-top: 10px;">Profile Settings</h1>
+  </div>
+</div>
+<div>
+  <div class="d-flex mt-4" style="padding-bottom: 50px;margin-left: 4%;">
+    <div class="p-4 text-center"
+      style="font-family: 'Arial', sans-serif;width: 35%; background-color: rgb(240, 225, 196);; border-radius: 8px;">
+      <img src="\profile-image.jpg" class="mb-3" style="border-radius: 65px; width: 220px; height: 200px;" />
+      <div style="display: flex; align-items: center;justify-content: center;position: relative; ">
+        <h3 style="letter-spacing: 1px;  margin-bottom: 0;">
+          {{ userName || 'Farmer Name' }}
+        </h3>
+        <!-- <button (click)="openModal()" class="btn-custom"
+          style="position: absolute; top: 0; right: 0;height: 35px; width: 35px; display: flex; align-items: center; justify-content: center; padding:0;">
+          <i class="fas fa-edit"></i>
+        </button> -->
+
+        <!-- <div class="modal fade" tabindex="-1" role="dialog" [ngClass]="{'show': isModalVisible2}"
+          *ngIf="isModalVisible2" style="display: block;">
+
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h4 class="modal-title">Update Profile</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" (click)="closeModal1()"></button>
+              </div>
+              <div class="modal-body">
+                <form [formGroup]="userForm" (ngSubmit)="OnEdit()">
+                  <div>
+                    <label for="username">User Name</label>
+                    <input type="text" formControlName="username" placeholder="Enter your Name" id="login-username">
+                  </div>
+                  <div>
+                    <label for="email">Email</label>
+                    <input type="email" formControlName="email" placeholder="Enter your email" id="login-email">
+                  </div>
+                  <div>
+                    <label for="password">Password</label>
+                    <input type="password" formControlName="password" placeholder="Enter your Password"
+                      id="login-password">
+                  </div>
+                  <div>
+                    <label for="accountNumber">Account Number</label>
+                    <input type="tel" formControlName="accountNumber" placeholder="Enter your Account Number"
+                      id="login-accountnumber">
+                  </div>
+                  <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                    <button type="button" class="btn btn-danger" (click)="closeModal1()">Close</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div> -->
+      </div>
+      <hr>
+      <div class="d-flex align-items-center mb-2" style="padding:12px;">
+        <i class='bx bx-location-plus me-2'></i>
+        <div>Account No. : {{ farmerData?.accountNumber }}</div>
+      </div>
+      <div class="d-flex align-items-center mb-2" style="padding-left: 12px;">
+        <i class='bx bx-message-dots me-2'></i>
+        <div>Email: {{ userEmail }}</div>
+      </div>
+    </div>
+    <div class="mx-4" style="width: 100%;">
+      <div *ngIf="!isAdminPage"
+        style="padding: 22px; margin-bottom: 20px; background-color: rgb(240, 225, 196);; border-radius: 8px;">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h3>Bank Account Details</h3>
+          <button (click)="openBankAccountForm()" title="{{ bankData ? 'Update Bank Account' : 'Add Bank Account' }}"
+            class="btn-custom"
+            style="top: 0; right: 0; height: 35px; width: 35px; display: flex; align-items: center; justify-content: center; padding:0;">
+
+            <i class="fas" [ngClass]="bankData ? 'fa-edit' : 'fa-plus'"></i>
+          </button>
+        </div>
+        <!-- <div class="d-flex justify-content-between py-2">
+          <div>Bank Name</div>
+          <div>{{bankData?.bankName || 'Not Provided'}}</div>
+        </div> -->
+        <div class="d-flex justify-content-between pb-2">
+          <div>IFSC Code</div>
+          <div>{{bankData?.bankIfsccode || 'Not Provided'}}</div>
+        </div>
+        <div class="d-flex justify-content-between pb-2">
+          <div>Account Number</div>
+          <div>{{bankData?.accountNumber || 'Not Provided'}}</div>
+        </div>
+      </div>
+      <div class="modal fade" tabindex="-1" role="dialog" [ngClass]="{'show': isModalVisible}" style="display: block;"
+        *ngIf="isModalVisible">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h4 class="modal-title">{{ bankData ? 'Update Bank Account Details' : 'Update Bank Account Details' }}</h4>
+              <button type="button" class="btn-close" (click)="closeModal()"></button>
+            </div>
+            <div class="modal-body">
+              <form [formGroup]="bankForm" (ngSubmit)="submitBankDetails()">
+                <!-- <div>
+                  <label for="bankName">Bank Name</label>
+                  <input type="text" formControlName="bankName" placeholder="Enter Bank Name" id="bankName" required>
+                </div> -->
+                <div>
+                  <label for="ifscCode">IFSC Code</label>
+                  <input type="text" formControlName="ifscCode" placeholder="Enter IFSC Code" id="ifscCode" required>
+                </div>
+                <div>
+                  <label for="accountNumber">Account Number</label>
+                  <input type="number" formControlName="accontNumber" placeholder="Enter Account Number"
+                    id="accountNumber" required>
+                </div>
+
+                <div class="modal-footer">
+                  <button type="submit" class="btn btn-primary" [disabled]="bankForm.invalid || isFormSubmitted">Save
+                    Changes</button>
+                  <button type="button" class="btn btn-danger" (click)="closeModal()">Close</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="padding: 22px; background-color: rgb(240, 225, 196);; border-radius: 8px;">
+        <div class="d-flex justify-content-between">
+          <h3>Address</h3>
+          <!-- <button *ngIf="!addressData?.address1" (click)="openAddressForm()" title="Add Address" class="btn-custom"
+            style="top: 0; right: 0; height: 35px; width: 35px; display: flex; align-items: center; justify-content: center; padding:0;">
+            <i class="fas fa-plus"></i>
+          </button> -->
+          <!-- <button *ngIf="addressData?.address1" (click)="openAddressForm()" title="Update Address" class="btn-custom"
+            style="top: 0; right: 0; height: 35px; width: 35px; display: flex; align-items: center; justify-content: center; padding:0;">
+            <i class="fas fa-edit"></i>
+          </button> -->
+        </div>
+        <div class="d-flex justify-content-between py-2">
+          <div>Address</div>
+          <div>{{addressData?.location || 'Not Provided'}}</div>
+        </div>
+        <!-- <div class="d-flex justify-content-between pb-2">
+          <div>Address 2</div>
+          <div>{{addressData?.address2 || 'Not Provided'}}</div>
+        </div> -->
+        <!-- <div class="d-flex justify-content-between pb-2">
+          <div>City</div>
+          <div>{{addressData?.city || 'Not Provided'}}</div>
+        </div>
+        <div class="d-flex justify-content-between pb-2">
+          <div>State</div>
+          <div>{{addressData?.state || 'Not Provided'}}</div>
+        </div> -->
+        <!-- <div class="d-flex justify-content-between pb-2">
+          <div>Pin Code</div>
+          <div>{{addressData?.pinCode || 'Not Provided'}}</div>
+        </div> -->
+      </div>
+      <div class="modal fade" tabindex="-1" role="dialog" [ngClass]="{'show': isAddressModalVisible}"
+        style="display: block;" *ngIf="isAddressModalVisible">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <!-- <div class="modal-header">
+              <h4 class="modal-title">Update Address</h4>
+              <button type="button" class="btn-close" (click)="closeAddressModal()"></button>
+            </div> -->
+            <div class="modal-body">
+              <form [formGroup]="addressForm" (ngSubmit)="submitAddressDetails()">
+                <div>
+                  <label for="address1">Address</label>
+                  <input type="text" formControlName="address1" placeholder="Enter Address 1" id="address1" required>
+                </div>
+                <!-- <div>
+                  <label for="address2">Address 2</label>
+                  <input type="text" formControlName="address2" placeholder="Enter Address 2" id="address2" required>
+                </div> -->
+                <!-- <div>
+                  <label for="city">City</label>
+                  <input type="text" formControlName="city" placeholder="Enter City" id="city" required>
+                </div>
+                <div>
+                  <label for="state">State</label>
+                  <input type="text" formControlName="state" placeholder="Enter State" id="state" required>
+                </div> -->
+                <!-- <div>
+                  <label for="pinCode">Pin Code</label>
+                  <input type="number" formControlName="pinCode" placeholder="Enter Pin Code" id="pinCode" required>
+                </div> -->
+                <!-- <div class="modal-footer">
+                  <button type="submit" class="btn btn-primary"
+                    [disabled]="addressForm.invalid || isAddressFormSubmitted">Save Changes</button>
+                  <button type="button" class="btn btn-danger" (click)="closeAddressModal()">Close</button>
+                </div> -->
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="!isDealerPage && !isAdminPage" class="crops-list-container">
+    <h3 class="section-title">Crops List</h3>
+    <div class="crops-card" style="background-color: rgb(240, 225, 196);">
+
+      <div class="add-crop-button">
+        <h3 class="table-title">Crops</h3>
+        <button (click)="openCropForm()" title="Add Crop"
+          style="display: flex; align-items: center; padding: 8px; font-size: 12px; border-radius: 20%; height: 30px; width: 30px;margin-top:15px;">
+          <i class="fas fa-plus-square" style="font-size: 16px;"></i>
+        </button>
+      </div>
+      <div *ngIf="cropData && cropData.length > 0" class="crops-table-section">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Serial No.</th>
+              <th>Crop Name</th>
+              <th>Quantity</th>
+              <th>Price</th>
+              <th>Update/Delete</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let crop of cropData;let i=index">
+              <td>{{i+1}}</td>
+              <td>{{ crop.name }}</td>
+              <!-- <td>{{ crop.cropType }}</td>
+              <td>{{ crop.cropDescription }}</td> -->
+              <td>{{ crop.quantity }}</td>
+              <td> {{ crop.price | currency: 'INR' : 'symbol' }}</td>
+              <!-- <td>{{ crop.location }}</td> -->
+              <td>
+                <i class="fas fa-edit" (click)="openCropUpdateForm(crop)"
+                  style="margin-right: 40px;margin-left: 10px;z-index: auto;"></i>
+                <i class="fas fa-trash" (click)="deleteCrop(crop.cropId)"></i>
+              </td>
+            </tr>
+          </tbody>
+
+        </table>
+      </div>
+      <div *ngIf="!cropData || cropData.length === 0" class="no-crops-message">
+        <p>No crops found.</p>
+      </div>
+      <div class="modal fade" tabindex="-1" role="dialog" [ngClass]="{'show': isModalVisible1}" style="display: block;"
+        *ngIf="isModalVisible1">
+        <div class="modal-dialog">
+          <div class="modal-content">
+
+            <div class="modal-header">
+              <h4 class="modal-title">Update Crop Details</h4>
+              <button type="button" class="btn-close" (click)="closeCropModal()"></button>
+            </div>
+
+            <div class="modal-body">
+              <form [formGroup]="cropForm" (ngSubmit)="submitUpdatedCropDetails()">
+                <div>
+                  <label for="cropName">Crop Name</label>
+                  <input type="text" formControlName="cropName" id="cropName" placeholder="Enter Crop Name" required>
+                </div>
+                <!-- <div>
+                  <label for="cropType">Crop Type</label>
+                  <input type="text" formControlName="cropType" id="cropType" placeholder="Enter Crop Type" required>
+                </div> -->
+                <!-- <div>
+                  <label for="cropDescription">Crop Description</label>
+                  <input type="text" formControlName="cropDescription" id="cropDescription"
+                    placeholder="Enter Crop Description" required>
+                </div> -->
+                <div>
+                  <label for="quantity">Quantity</label>
+                  <input type="number" formControlName="quantity" id="quantity" placeholder="Enter Quantity" required>
+                </div>
+                <div>
+                  <label for="price">Price</label>
+                  <input type="number" formControlName="price" id="price" placeholder="Enter Price" required>
+                </div>
+                <!-- <div>
+                  <label for="location">Location</label>
+                  <input type="text" formControlName="location" id="location" placeholder="Enter Location" required>
+                </div> -->
+
+
+                <div class="modal-footer">
+                  <button type="submit" class="btn btn-primary" >Save Changes</button>
+                  <button type="button" class="btn btn-danger" (click)="closeCropModal()">Close</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+  <div class="text-center mt-5 py-3 px-2" style="background-color: rgba(218, 227, 227, 0.76);height: auto;">
+    <div class="container"> 
+      <div class="row">
+        <div class="col-md-4">
+          <h5>Contact Us</h5>
+          <p>Email: <a href="mailto:support@cropdeal.com">support&#64;cropdeal.com</a></p>
+          <p>Phone: +919759020307</p>
+        </div>
+        <div class="col-md-4">
+          <h5>Follow Us</h5>
+          <a href="#" class="btn btn-link">Facebook</a>
+          <a href="#" class="btn btn-link">Twitter</a>
+          <a href="#" class="btn btn-link">Instagram</a>
+        </div>
+        <div class="col-md-4">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a [routerLink]="['about']">About Us</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="text-center mt-2">
+        <p class="text-muted">&copy; 2025 CropDeal. All Rights Reserved.</p>
+      </div>
+    </div>
+  </div>
+</div> 
+
+
+
+
+
+
+
+
+
+
+
+
+
+

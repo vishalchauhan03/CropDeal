@@ -1,0 +1,158 @@
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+   
+  }
+  button.btn {
+    font-size: 1.1rem;
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+ 
+  button.btn:hover {
+    background-color: #0056b3;
+  }
+/* Center the button horizontally and add bottom padding */
+.d-flex {
+    display: flex;
+    justify-content: center; /* Centers the button */
+    margin-bottom: 50px; /* Adds padding from the bottom */
+  }
+ 
+  button {
+    padding: 10px 20px; /* Adjust button padding */
+    font-size: 16px; /* Optional: Increase font size */
+  }
+   
+  h1 {
+    text-align: center; /* Center align the heading */
+    margin-top: 70px; /* Add 70px margin from the top */
+    font-size: 2.5rem; /* Adjust font size if necessary */
+    color: #343a40; /* Dark gray color for better readability */
+    font-weight: bold; /* Make the heading bold */
+  }
+  /* Container styling */
+  .container {
+    margin-top: 70px; /* Added 60px margin from the top for the navbar */
+  }
+ 
+  /* Card Styling */
+  .card {
+    margin-top: 100px;
+    width: 60%; /* Reduced the width of the card to 70% */
+    margin: 0 auto; /* Center the card horizontally */
+    border-radius: 10px;
+    border: 2px solid #28a745; /* Green border */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+  }
+ 
+  .card-body {
+    padding: 20px; /* Reduced padding for a more compact layout */
+  }
+ 
+  /* Card Title */
+  .card-title {
+    font-size: 1.75rem;
+    color: #343a40;
+    font-weight: bold;
+    margin-bottom: 20px; /* Reduced margin */
+    text-align: center; /* Center align the text */
+  }
+ 
+  /* Section Title */
+  h5 {
+    font-size: 1.2rem; /* Reduced font size for section titles */
+    font-weight: 600;
+    color: #040504;
+    margin-bottom: 10px; /* Reduced margin */
+  }
+ 
+  /* Section Text */
+  p {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: #343a40;
+    margin-bottom: 8px; /* Reduced margin */
+  }
+ 
+  /* Flexbox for Dealer and Delivery Address */
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px; /* Reduced gap between sections */
+  }
+ 
+  /* Ensure proper width and spacing */
+  .col-md-6 {
+    width: 100%; /* Full width on small screens */
+    max-width: 48%; /* 2 items side by side on medium screens */
+    margin-bottom: 15px; /* Reduced margin between sections */
+  }
+ 
+  /* Table styling */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+ 
+  table th,
+  table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+  }
+ 
+  table th {
+    background-color: #f1f1f1;
+    font-weight: 600;
+  }
+ 
+  table td {
+    font-size: 1.1rem;
+  }
+ 
+  /* Total amount styling */
+  h4.text-end {
+    font-weight: 600;
+    font-size: 1.5rem;
+    color: #007bff;
+    margin-top: 20px;
+  }
+ 
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .container {
+      margin-top: 20px;
+    }
+    .card-body {
+      padding: 15px;
+    }
+    .card-title {
+      font-size: 1.5rem;
+    }
+    h5 {
+      font-size: 1.1rem;
+    }
+    p {
+      font-size: 1rem;
+    }
+    table th,
+    table td {
+      font-size: 1rem;
+    }
+    h4.text-end {
+      font-size: 1.25rem;
+    }
+    .col-md-6 {
+      width: 100%; /* Stack sections on small screens */
+      max-width: 100%;
+    }
+  }
+ 

@@ -1,0 +1,44 @@
+h1 {
+    font-weight: bold;
+    color: #3b5242;
+  }
+
+  .btn {
+    font-size: 14px;
+    padding: 10px 20px;
+  }
+  
+  .card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(110, 13, 13, 0.1);
+  }
+  
+  footer {
+    margin-top: 50px;
+  }
+  img {
+  max-width: 100%;
+  height: auto;    
+}
+ 
+
+.navbar {
+    color: rgb(34, 152, 62);
+    box-shadow: 0 4px 6px rgba(66, 210, 33, 0.1); 
+  }
+  
+  .navbar-nav.ms-auto {
+    margin: right 12px;; 
+  }
+  
+  .navbar-nav .nav-item .nav-link.btn-outline-dark {
+    padding: 8px 25px;
+    font-weight: 600; 
+    margin-left: 10px; 
+    
+  }
+  .navbar-nav .nav-item .nav-link.btn-outline-dark:hover {
+    background-color: rgb(45, 173, 47); 
+    color: white; 
+  }

@@ -1,0 +1,101 @@
+<div class="container my-5" id="home-container">
+    <nav class="navbar navbar-expand-lg navbar-light shadow-sm fixed-top col-12" style="background-color: #fefefd;">
+        <div class="container">
+          <a class="navbar-brand" [routerLink]="['/dashboard']">
+            <img src="https://th.bing.com/th/id/OIP.yTdcvvSm3d1_JKl5OY5eOwHaHa?w=152&h=180&c=7&r=0&o=5&dpr=1.5&pid=1.7" alt="Home" class="d-inline-block align-top" style="width: 30px; height: 30px;">
+            <span class="ml-2" style="padding: 4px;padding-inline:15px;padding: top 100px; color: rgb(45, 173, 47);font-weight: bold;">CropDeal</span>
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link" style="color: rgb(21, 19, 19);" [routerLink]="['/user']">All Users</a>
+              </li> 
+            </ul>
+            
+            <ul class="nav-item mx-2 dropdown-container" style="cursor: pointer; position: relative;">
+              <small style="font-weight: bold;">Welcome</small>
+              <img src="/user.png" style="height: 45px;" (click)="toggleDropdown()" />
+              <ul class="dropdown-menu" [ngClass]="{ 'show': isDropdownVisible }" style="position: absolute; top: 100%; right: 0; background: white; list-style: none; padding: 10px; border: 1px solid #ddd; z-index: 1000;">
+                  <li><a class="dropdown-item" [routerLink]="['/dashboard/profile1']">Profile</a></li>
+                  <li><a class="dropdown-item" (click)="logout()">Logout</a></li>
+              </ul>
+            </ul>
+          </div>
+        </div>
+    </nav>
+  </div>
+
+  <div style="margin-top: 100px;">
+    <div>
+        <table class="table table-bordered farmer-table" *ngIf="farmers.length > 0">
+            <thead>
+              <tr class="table-header">
+                <th>Name</th>
+                <th>Email</th>
+                <th>Account Number</th>
+                <th>Role</th>
+                <th>IsActive</th>
+                <th>Delete</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let farmer of farmers" class="table-row">
+                <td>{{ farmer.username }}</td>
+                <td>{{ farmer.email }}</td>
+                <td>{{ farmer.accountNumber }}</td>
+                <td>{{farmer.role}}</td> 
+                <td>
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span>{{ farmer.isActive ? 'Yes' : 'No' }}</span>
+                    <button (click)="toggleActiveStatus(farmer.id,farmer.isActive)" class="btn btn-primary action-button" [ngStyle]="{'background-color': farmer.isActive ? 'rgb(135, 227, 17)' : 'rgb(34, 152, 15)'}">
+                      {{ farmer.isActive ? 'Not Active' : 'Active' }}</button>
+                    </div>
+                </td>
+                <td>
+                  <div class="action-buttons" style="justify-content: space-between;">
+                    <button (click)="deleteFarmer(farmer.email)" class="btn btn-danger action-button" style="justify-content: center;align-items: center;">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        
+          <p *ngIf="farmers.length === 0" class="no-farmers-message">No farmers available.</p>
+      
+    </div>
+  </div>
+
+
+  <div class="text-center mt-5 py-3 px-2" style="background-color: rgba(218, 227, 227, 0.76);height: auto;">
+    <div class="container">
+        <div class="row">
+          <div class="col-md-4">
+            <h5>Contact Us</h5>
+            <p>Email: <a href="mailto:support@cropdeal.com">support&#64;cropdeal.com</a></p>
+            <p>Phone: +919759020307</p>
+          </div>
+          <div class="col-md-4">
+             <h5>Follow Us</h5>
+             <a href="#" class="btn btn-link">Facebook</a>
+             <a href="#" class="btn btn-link">Twitter</a>
+             <a href="#" class="btn btn-link">Instagram</a>
+          </div>
+            <div class="col-md-4">
+               <h5>Quick Links</h5>
+               <ul class="list-unstyled">
+                  <li><a [routerLink]="['/about']">About Us</a></li>
+                  <li><a href="#">Privacy Policy</a></li>
+                  <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+          </div>
+          <div class="text-center mt-2">
+            <p class="text-muted">&copy; 2024 CropDeal. All Rights Reserved.</p>
+          </div>
+       </div>
+   </div>

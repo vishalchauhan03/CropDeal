@@ -1,0 +1,320 @@
+
+.background-image {
+  position: absolute; 
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;  
+  background-image: url('https://th.bing.com/th?id=OIP.Fe4eZVeZPNtOoVZoPcy-dAHaEo&w=316&h=197&c=8&rs=1&qlt=90&o=6&dpr=1.5&pid=3.1&rm=2');
+  background-size: cover;
+  background-position: center;
+  backface-visibility: visible;
+
+}
+  /* Keyframes for the text animation */
+  @keyframes showAndHideText {
+    0% {
+      width: 0;
+      opacity: 0.7;
+    }
+    25% {
+      width: 100%;
+      opacity: 1;
+    }
+    50% {
+      width: 100%;
+      opacity: 1;
+    }
+    75% {
+      width: 0;
+      opacity: 0.7;
+    }
+    100% {
+      width: 0;
+      opacity: 0.7;
+    }
+  }
+  
+  .animated-text {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 0;
+    opacity: 0;
+    animation: showAndHideText 5s steps(30) infinite; 
+    font-size: 25px;
+    color: rgba(253, 255, 255, 0.993);
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  }
+ 
+
+  .card {
+    transition: transform 0.7s ease, box-shadow 0.7s ease;
+  }
+  
+  .card:hover {
+    transform: scale(1.05); 
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+  }
+  .navbar {
+    transition: all 0.7s ease;
+  }
+  
+  .navbar.shrink {
+    background-color: #28a745; /* Change color on scroll */
+    box-shadow: 0 4px 6px rgba(66, 210, 33, 0.1);
+    padding: 10px 0; /* Shrink padding */
+  }
+  
+  .navbar-toggler {
+    transition: all 0.3s ease;
+  }
+  
+  .navbar.shrink .navbar-toggler-icon {
+    filter: invert(100%);
+  }
+  .btn-outline-dark {
+    transition: transform 0.3s ease, background-color 0.3s ease;
+  }
+  
+  .btn-outline-dark:hover {
+    transform: scale(1.1);
+    background-color: rgb(45, 173, 47);
+    color: white;
+  }
+  .card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth transition */
+  }
+  
+  .card:hover {
+    transform: translateY(-10px); /* Moves the card up */
+    box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.1); /* Adds shadow to give a lift effect */
+  }
+  
+      
+  h1 {
+    font-weight: bold;
+    color: #3b5242;
+  }
+
+  .btn {
+    font-size: 14px;
+    padding: 10px 20px;
+  }
+  
+  .card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(110, 13, 13, 0.1);
+  }
+  
+  footer {
+    margin-top: 50px;
+  }
+  img {
+  max-width: 100%;
+  height: auto;    
+}
+ 
+
+.navbar {
+    color: rgb(34, 152, 62);
+    box-shadow: 0 4px 6px rgba(66, 210, 33, 0.1); 
+  }
+  
+  .navbar-nav.ms-auto {
+    margin: right 12px;; 
+  }
+  
+  .navbar-nav .nav-item .nav-link.btn-outline-dark {
+    padding: 8px 25px;
+    font-weight: 600; 
+    margin-left: 10px; 
+    
+  }
+  .navbar-nav .nav-item .nav-link.btn-outline-dark:hover {
+    background-color: rgb(45, 173, 47); 
+    color: white; 
+  }
+  
+
+  
+  .text-overlay {
+    position: absolute;
+    top: 5%;
+    color: rgb(208, 53, 10);
+    font-size: 2rem;
+    font-weight: bold;
+    padding: 20px;
+  }
+  /* Dashboard Title */
+.dashboard-title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Error Message */
+.error-message {
+  font-size: 1rem;
+  color: white;
+  background-color: #e74c3c;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+/* Table Styling */
+.farmer-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 30px;
+}
+
+.farmer-table th, .farmer-table td {
+  padding: 12px;
+  text-align: left;
+  border: 1px solid #ddd;
+}
+
+.farmer-table th {
+  background-color: #2c3e50;
+  color: white;
+}
+
+.farmer-table .table-row:hover {
+  background-color: #f4f4f4;
+}
+
+/* Button Styling for IsActive */
+.action-button {
+  background-color: #45ad49;
+  border-color: #45ad49;
+  color: white;
+  padding: 5px 15px;
+  font-size: 14px;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+.action-button:hover {
+  background-color: #38a441;
+  border-color: #38a441;
+}
+
+/* No Farmers Message */
+.no-farmers-message {
+  font-size: 1.1rem;
+  text-align: center;
+  color: #7f8c8d;
+  margin-top: 20px;
+}
+.container1 {
+  padding-top: 50px;
+  max-width: 500px;
+  margin:auto;
+  padding: 20px;
+  background-position: initial;
+  background-color: #f0f0f09e;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+/* 
+h2 {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 20px;
+  font-weight: 600;
+} */
+
+/* Alert Message Styles */
+.alert {
+  margin-bottom: 15px;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 5px;
+}
+
+.alert-success {
+  background-color: #f0f0f0b3;
+  border: 1px solid #c3e6cb;
+}
+
+.alert-danger {
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+}
+
+/* Form Group Styles */
+.form-group {
+  margin-bottom: 15px;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 8px;
+  display: block;
+  color: #1e2021;
+}
+
+input {
+  width: 100%;
+  padding: px;
+  font-size: 16px;
+  border: 1px solid #e7eaed39;
+  border-radius: 5px;
+  margin-bottom: 5px;
+}
+
+input:focus {
+  border-color: #80bdff;
+  outline: none;
+}
+
+.text-danger {
+  font-size: 14px;
+  color: #f4eeee;
+}
+
+/* Button Styles */
+button1 {
+  width: 100%;
+  padding: 12px;
+  background-color: rgb(45, 173, 47);
+  color: white;
+  font-size: 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+/* Loading Spinner Styles */
+.spinner-border {
+  width: 30px;
+  height: 30px;
+  margin-left: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container1 {
+    padding: 15px;
+    margin-bottom: 30px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  button {
+    font-size: 14px;
+  }
+}
